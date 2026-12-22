@@ -14,7 +14,7 @@ Microsoft 365に含まれるFormsから得られた複数のエクセルファ�
 
 ## 開発環境など
 
-Angular 本体・CLI・Material・CDK は `22.2.3` に揃えています。Node.js は Angular 22 の要件を満たす版（22系なら `22.22.3` 以降）を使用してください。
+Angular 本体・Material・CDK は `22.3.4`、CLI とビルドツールは `22.3.2` を使用しています。Node.js は Angular 22 の要件を満たす版（22系なら `22.22.3` 以降）を使用してください。
 
 ## テスト
 
@@ -38,7 +38,9 @@ CHROME_BIN=/usr/bin/chromium npm test
 
 Karma・Jasmine の依存関係と旧設定は削除し、TestBed の初期化は Angular CLI に任せています。テスト用コンポーネントも事前コンパイルできるよう、依存する Material モジュールを明示しています。
 
-## 開発用依存関係のセキュリティ更新
+## 依存関係のセキュリティ更新
+
+2026-12-22 に Angular と lockfile を更新し、Vite `8.3.8`、`css-what` `8.1.0`、`parse5` `8.1.1`、`semver` `7.8.6`、`ws` `8.23.4` を取り込みました。`@angular/build` が修正版の Vite を指定するようになったため、Vite の override を削除しました。更新後のオンライン `npm audit` は開発用依存を含めて0件でした。
 
 2026-10-22 に Dependabot の警告16件に対応し、`@angular/cli` と `@angular/build` を `22.2.3` に更新しました。対象はいずれも開発用の間接依存です。
 
@@ -52,7 +54,7 @@ Karma・Jasmine の依存関係と旧設定は削除し、TestBed の初期化�
 | `hono` | #145, #146, #152, #160 | CLI の更新により依存関係から除去 |
 | `ip-address` | #148, #149, #151 | CLI の更新により依存関係から除去 |
 
-旧 MCP SDK 用の override は不要になったため削除しています。一方、`@angular/build@22.2.3` が固定する `vite@8.3.0` にも脆弱性があるため、`overrides` でその配下の Vite を `8.3.5` に固定しています。Angular のビルドツールを更新する際は、override の要否を確認してください。
+当時は旧 MCP SDK 用の override を削除し、Vite を `8.3.5` に固定する override を追加しました。
 
 追加監査で検出した `engine.io` と `qs` も、Karma の削除により依存関係から除去しました。依存関係の再現には、更新した `package-lock.json` と `npm ci` を使用してください。
 
